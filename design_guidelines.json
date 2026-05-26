@@ -1,0 +1,134 @@
+{
+  "project_domain": "SaaS / Recruitment Tech",
+  "theme_and_archetype": {
+    "theme": "Light",
+    "archetype": "Archetype 4 (Swiss & High-Contrast)",
+    "rationale": "For an enterprise sourcing and AI calling app, authority, clarity, and truth are critical. The high-contrast Swiss style provides an objective, rigid, and function-first interface that handles dense candidate data effectively while feeling highly professional."
+  },
+  "colors": {
+    "background": {
+      "primary": "bg-slate-50",
+      "surface": "bg-white",
+      "inverse": "bg-slate-950"
+    },
+    "text": {
+      "primary": "text-slate-950",
+      "secondary": "text-slate-600",
+      "inverse": "text-white"
+    },
+    "brand_accents": {
+      "primary": "bg-[#002FA7]",
+      "primary_hover": "hover:bg-[#002FA7]/90",
+      "primary_text": "text-[#002FA7]",
+      "secondary": "bg-[#FF3333]",
+      "secondary_text": "text-[#FF3333]"
+    },
+    "status": {
+      "calling": "bg-[#002FA7] text-white",
+      "success": "bg-emerald-100 text-emerald-800",
+      "pending": "bg-amber-100 text-amber-800",
+      "error": "bg-red-100 text-red-800"
+    },
+    "borders": {
+      "default": "border-slate-200",
+      "focus": "focus:border-[#002FA7] focus:ring-1 focus:ring-[#002FA7]"
+    },
+    "contrast_rules": "All text must pass APCA contrast. Never use pure #000000 or #808080. Greys are tinted with slate (blue undertone). Avoid full-screen gradients."
+  },
+  "typography": {
+    "font_family": {
+      "headings": "Cabinet Grotesk, sans-serif",
+      "body": "IBM Plex Sans, sans-serif",
+      "mono": "JetBrains Mono, monospace"
+    },
+    "hierarchy": {
+      "h1": "text-4xl sm:text-5xl lg:text-6xl font-black tracking-tighter leading-none",
+      "h2": "text-2xl sm:text-3xl lg:text-4xl font-bold tracking-tight leading-tight",
+      "h3": "text-xl sm:text-2xl font-bold tracking-tight",
+      "h4": "text-lg sm:text-xl font-semibold",
+      "body": "text-base leading-relaxed text-slate-700",
+      "small_labels": "text-xs font-bold uppercase tracking-[0.2em] text-slate-500"
+    },
+    "anti_patterns_enforced": "No Inter or Roboto for headings. Do not center-align body text or dashboards. Do not exceed text-6xl for hero."
+  },
+  "layout_and_spacing": {
+    "spacing_scale": "Use generous spacing. Tailwind scale: p-4, p-6, p-8, p-12. Containers with borders MUST have internal padding (e.g., p-6 or p-8).",
+    "grid_modes": {
+      "landing_page": "MODE A (The Tetris Grid): grid-cols-1 md:grid-cols-12, wide gaps (gap-8). Aggressive asymmetry.",
+      "dashboard": "MODE B (The Control Room Grid): grid-cols-1 md:grid-cols-4, tight gaps (gap-4). Every pixel utilized, h-full on children."
+    },
+    "surface_strategy": "Grid Borders (The Technical Look). Make the grid visible using border-collapse style layouts with 1px subtle borders (border-r border-b border-slate-200). Avoid generic floating cards.",
+    "alignment": "Strict left-alignment for forms, tables, and data. Z-pattern scanning hierarchy. Top-left most important KPI."
+  },
+  "components": {
+    "cards": "Flat background (bg-white), 1px solid border (border-slate-200), sharp corners (rounded-none or rounded-sm). NO soft drop shadows. On hover: slight lift (-translate-y-1) and sharp shadow (shadow-md).",
+    "buttons": "Sharp corners. Primary uses International Klein Blue (#002FA7) with white text. Must explicitly set text color on hover.",
+    "forms_and_inputs": "Use Shadcn customized for sharp radii (rounded-none). Labels must be small, uppercase, wide-tracking. Use pure HTML/Tailwind for structural layouts, Shadcn for interactive logic.",
+    "navigation": "Solid background (bg-white) or Crystal Glassmorphism (backdrop-blur-xl bg-white/70 border-b border-slate-200). Must have visible links on desktop, not hidden behind hamburger.",
+    "tables_and_lists": "Dense data display. 1px borders. Use Shadcn Table. Avatar columns, status badges.",
+    "calling_agent_interface": "Use 'The Tracing Beam' surface strategy. A glowing active state border around the active call widget to signal 'Alive' technology."
+  },
+  "motion_and_interactions": {
+    "hover_states": "Explicitly defined text colors. Buttons hover to a slightly lighter/darker hue.",
+    "transitions": "Specific properties only: transition-transform duration-200 ease-out, transition-colors.",
+    "calling_animations": "Use subtle waveform or pulsing node animations (CSS or Framer Motion) in the Calling Agent Interface.",
+    "accessibility": "Respect prefers-reduced-motion."
+  },
+  "media": {
+    "icons": {
+      "library": "@phosphor-icons/react",
+      "rationale": "Phosphor provides the crisp, dense professional look needed for developer/recruiter tools.",
+      "installation": "yarn add @phosphor-icons/react"
+    },
+    "images": {
+      "hero_background": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/ad372039-ed29-4a55-b9a4-bd7d73d3e211/images/a98ca6c9c3d32d29d928d9034b9a00004adc6f6d0200ad265810f475970241f7.png",
+        "alt": "AI Calling Abstract",
+        "placement": "Landing page hero section right/overlay"
+      },
+      "network_visualization": {
+        "url": "https://static.prod-images.emergentagent.com/jobs/ad372039-ed29-4a55-b9a4-bd7d73d3e211/images/37dc7038c69f2d79aa84d8867670acbd4fd081b21d8b4c2b7baa2d34d61ed755.png",
+        "alt": "Candidate Network Map",
+        "placement": "Dashboard background subtle overlay or feature section"
+      },
+      "candidate_avatars": [
+        "https://images.unsplash.com/photo-1685760259914-ee8d2c92d2e0?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwyfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGhlYWRzaG90JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc5NzY0NDYxfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1494790108377-be9c29b29330?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwxfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGhlYWRzaG90JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc5NzY0NDYxfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1609436132311-e4b0c9370469?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHwzfHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGhlYWRzaG90JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc5NzY0NDYxfDA&ixlib=rb-4.1.0&q=85",
+        "https://images.unsplash.com/photo-1600878459138-e1123b37cb30?crop=entropy&cs=srgb&fm=jpg&ixid=M3w4NjAzMzN8MHwxfHNlYXJjaHw0fHxwcm9mZXNzaW9uYWwlMjBidXNpbmVzcyUyMGhlYWRzaG90JTIwcG9ydHJhaXR8ZW58MHx8fHwxNzc5NzY0NDYxfDA&ixlib=rb-4.1.0&q=85"
+      ]
+    }
+  },
+  "pages": [
+    {
+      "name": "Home Page",
+      "purpose": "Marketing/Conversion",
+      "strategy": "Massive typography (Cabinet Grotesk text-6xl+). Abstract network visual. High contrast between Stark White background and Deep Klein Blue accents. Bento grids for feature highlights. Strict left alignment."
+    },
+    {
+      "name": "Dashboard & Candidate List",
+      "purpose": "Control Room / KPI Tracking",
+      "strategy": "Collapsible left sidebar. Top-left KPI stats (Total Candidates, Active Calls, Pipelines). Use 'Grid Borders' pattern to expose structural layout. Table lists with strict data correlation."
+    },
+    {
+      "name": "Search/Filter Page",
+      "purpose": "Precise sourcing criteria input",
+      "strategy": "Dense, crisp forms using custom Shadcn UI (rounded-none). Side-by-side layout: form on the left, live preview/results count on the right. Integrate job site multi-select toggles with Phosphor icons."
+    },
+    {
+      "name": "Calling Agent Interface",
+      "purpose": "Monitor and manage AI calls",
+      "strategy": "Terminal-lite feel mixed with Swiss structure. 'Tracing Beam' active borders for active calls. Split pane: active call transcript streaming (left) and candidate quick-profile (right)."
+    }
+  ],
+  "testing": "All interactive and key informational elements MUST include a 'data-testid' attribute (e.g., data-testid='candidate-search-submit').",
+  "instructions_to_main_agent": [
+    "NEVER use placeholder text for images. Use the provided candidate_avatars and hero URLs.",
+    "For logos of LinkedIn, Indeed, Glassdoor, JobHai, use text styling or @phosphor-icons/react icons instead of image placeholders to strictly follow anti-placeholder rules.",
+    "DO NOT output standard Vercel/Stripe rounded, soft-shadow designs. Enforce Archetype 4: Swiss Brutalism.",
+    "Make sure all grid items are direct children. Apply 'rounded-none' or max 'rounded-sm' consistently to override Shadcn default radiuses.",
+    "Ensure every page has a visible Navigation Bar.",
+    "Use Cabinet Grotesk for headings and IBM Plex Sans for body text.",
+    "Generate .js files for React components as required."
+  ]
+}
