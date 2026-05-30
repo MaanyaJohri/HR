@@ -163,11 +163,33 @@ async def register(req: RegisterRequest, response: Response):
     return UserResponse(id=user_id, email=email, name=req.name, role="user")
 
 @api_router.post("/auth/login", response_model=UserResponse)
-async def login(req: LoginRequest, response: Response):
+async def login(req: LoginRequest, response: Response, request: Request):
     email = req.email.lower()
+    ip = request.client.host if request.client else "unknown"
+    identifier = f"{ip}:{email}"
+    
+    lockout = await db.login_attempts.find_one({"identifier": identifier})
+    if lockout and lockout.get("failed_attempts", 0) >= 5:
+        lockout_until = lockout.get("locked_until")
+        if lockout_until and lockout_until > datetime.now(timezone.utc):
+            raise HTTPException(status_code=429, detail="Too many failed attempts. Try again later.")
+    
     user = await db.users.find_one({"email": email})
     if not user or not verify_password(req.password, user["password_hash"]):
+        await db.login_attempts.update_one(
+            {"identifier": identifier},
+            {
+                "$inc": {"failed_attempts": 1},
+                "$set": {
+                    "last_attempt": datetime.now(timezone.utc),
+                    "locked_until": datetime.now(timezone.utc) + timedelta(minutes=15)
+                }
+            },
+            upsert=True
+        )
         raise HTTPException(status_code=401, detail="Invalid credentials")
+    
+    await db.login_attempts.delete_one({"identifier": identifier})
     
     user_id = str(user["_id"])
     access_token = create_access_token(user_id, email)
